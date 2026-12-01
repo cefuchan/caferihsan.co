@@ -1,0 +1,12 @@
+---
+import Base from '../layouts/Base.astro';
+import Sel from '../components/Sel.astro';
+import SelDecoration from '../components/SelDecoration.astro';
+---
+<Base noindex>
+  <section class="container error-page">
+    <p class="label">404 · ÇALIŞMA ALANI DIŞINDA</p>
+    <h1 class="display">Bu sayfa<br /><Sel>seçili değil.</Sel></h1>
+    <a class="button button-primary focus-frame" href="/">Ana sayfaya dön<SelDecoration /></a>
+  </section>
+</Base>

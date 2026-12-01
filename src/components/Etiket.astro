@@ -1,0 +1,10 @@
+---
+import SelDecoration from './SelDecoration.astro';
+interface Props { href?: string; active?: boolean; class?: string; filter?: string; }
+const { href, active = false, class: className, filter } = Astro.props;
+---
+{href ? (
+  <a href={href} data-discipline-filter={filter} class:list={['tag', 'label', 'focus-frame', { 'tag--active': active }, className]} aria-current={active ? 'page' : undefined}><slot /><SelDecoration /></a>
+) : (
+  <span class:list={['tag', 'label', className]}><slot /></span>
+)}

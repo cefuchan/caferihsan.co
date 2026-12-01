@@ -1,0 +1,46 @@
+---
+import Buton from './Buton.astro';
+import Etiket from './Etiket.astro';
+import Panel from './Panel.astro';
+import ProjeKarti from './ProjeKarti.astro';
+import Strateji from './DisiplinPaneli/Strateji.astro';
+import Tasarim from './DisiplinPaneli/Tasarim.astro';
+import Video from './DisiplinPaneli/Video.astro';
+import Kod from './DisiplinPaneli/Kod.astro';
+import Seo from './DisiplinPaneli/Seo.astro';
+import Reklam from './DisiplinPaneli/Reklam.astro';
+import { disciplines } from '../data/site';
+interface Props { theme: 'light' | 'dark'; }
+const { theme } = Astro.props;
+const label = theme === 'light' ? 'Kâğıt' : 'Gece';
+const panelComponents = [Strateji, Tasarim, Video, Kod, Seo, Reklam];
+---
+<section class="kit-theme" data-theme={theme} aria-labelledby={`theme-${theme}`}>
+  <div class="container">
+    <div class="kit-theme-heading"><div><p class="label">BİLEŞEN KİTİ</p><h2 class="display" id={`theme-${theme}`}>{label}</h2></div><span class="label">{theme === 'light' ? 'AÇIK TEMA' : 'KOYU TEMA'}</span></div>
+    <div class="kit-foundations">
+      <section class="kit-primitive" aria-labelledby={`buttons-${theme}`}>
+        <h3 id={`buttons-${theme}`}>Buton</h3>
+        <div class="kit-actions"><Buton href={`#panels-${theme}`}>Panelleri gör</Buton><Buton href={`#project-${theme}`} variant="secondary">Proje kartına git</Buton><Buton href="#kit-aciklama" variant="quiet">Kit hakkında</Buton><Buton disabled>Devre dışı</Buton></div>
+      </section>
+      <section class="kit-primitive" aria-labelledby={`tags-${theme}`}>
+        <h3 id={`tags-${theme}`}>Etiket</h3>
+        <div class="kit-actions"><Etiket>STRATEJİ</Etiket><Etiket>TASARIM</Etiket><Etiket href={`#panels-${theme}`} active>KOD · AKTİF</Etiket><Etiket href={`#project-${theme}`}>SEO</Etiket></div>
+      </section>
+    </div>
+    <section class="kit-panel-example" aria-labelledby={`panel-heading-${theme}`}>
+      <h3 id={`panel-heading-${theme}`} class="kit-subheading">Panel</h3>
+      <Panel title="ÇALIŞMA ALANI" meta="PANEL" heading="span"><p class="kit-panel-copy">Ortak yüzey, 36 px başlık çubuğu ve marka token’ları.</p></Panel>
+    </section>
+    <section class="kit-discipline-section" aria-labelledby={`panels-${theme}`}>
+      <div class="kit-section-heading"><h3 id={`panels-${theme}`}>Altı disiplin, tek masa.</h3><span class="label">HTML / CSS</span></div>
+      <div class="discipline-grid">
+        {panelComponents.map((Component, index) => <div class="discipline-item"><Component /><a class="discipline-link focus-frame" href={`/isler/d/${disciplines[index].slug}`}>Bu alandaki işler <span aria-hidden="true">→</span><span class="sr-only"> · {disciplines[index].label.split(' · ')[0]}</span><span class="selection-corners" aria-hidden="true"><span></span></span></a></div>)}
+      </div>
+    </section>
+    <section class="kit-project-section" aria-labelledby={`project-${theme}`}>
+      <h3 id={`project-${theme}`} class="kit-subheading">ProjeKarti</h3>
+      <div class="kit-project-grid"><ProjeKarti title="caferihsan.co kimliği" slug="caferihsan-kimlik" ozet="Seçim çerçevesi konseptiyle çok disiplinli bir çalışma alanı." yil={2026} sektor="KİŞİSEL KİMLİK" marka="caferihsan.co" disiplinler={['strateji', 'tasarim']} canli="https://caferihsan.co" sampleIdentity /><div class="kit-card-note"><span class="label">ÖRNEK KART</span><p>16:10 kapak, alan adı, disiplin etiketleri, meta satırı ve tek bir bağlantı. Kartın tamamı klavye ve fare ile seçilebilir.</p><p class="caption">Bu örnek, caferihsan.co kimliğinin taslak vaka sayfasını açar.</p></div></div>
+    </section>
+  </div>
+</section>

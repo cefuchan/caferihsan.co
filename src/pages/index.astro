@@ -1,0 +1,82 @@
+---
+import { existsSync } from 'node:fs';
+import Base from '../layouts/Base.astro';
+import Sel from '../components/Sel.astro';
+import SelDecoration from '../components/SelDecoration.astro';
+import Buton from '../components/Buton.astro';
+import Etiket from '../components/Etiket.astro';
+import Panel from '../components/Panel.astro';
+import ProjeKarti from '../components/ProjeKarti.astro';
+import Strateji from '../components/DisiplinPaneli/Strateji.astro';
+import Tasarim from '../components/DisiplinPaneli/Tasarim.astro';
+import Video from '../components/DisiplinPaneli/Video.astro';
+import Kod from '../components/DisiplinPaneli/Kod.astro';
+import Seo from '../components/DisiplinPaneli/Seo.astro';
+import Reklam from '../components/DisiplinPaneli/Reklam.astro';
+import { disciplines, site } from '../data/site';
+import { getProjects, publicProject } from '../lib/projects';
+import { getRepos } from '../data/repos';
+import IletisimFormu from '../components/IletisimFormu.astro';
+const projects = await getProjects();
+const selected = projects.filter(project => project.data.secili);
+const liveCount = projects.filter(project => project.data.durum === 'yayinda').length;
+const { count: repoCount } = await getRepos();
+const numberColumns = 1 + (liveCount > 0 ? 1 : 0) + (repoCount !== null && repoCount > 0 ? 1 : 0);
+const cvPath = '/cv/cafer-ihsan-arpaci-cv.pdf';
+const hasCv = existsSync(`public${cvPath}`);
+const panels = [Strateji, Tasarim, Video, Kod, Seo, Reklam];
+const family = [
+  { name: 'caferihsan.co', description: 'Kişisel markam ve çok disiplinli çalışma alanım.', href: '/', label: 'KİŞİSEL MARKA' },
+  { name: 'Kaptan Tech Digital', description: 'Web ve reklam projelerini yürüttüğüm girişim.', href: 'https://kaptantechdigital.com', label: 'WEB VE REKLAM' },
+  { name: 'eniyiseofirmasi.com', description: 'SEO ve GEO üzerine yazdığım rehberler.', href: 'https://eniyiseofirmasi.com', label: 'SEO / GEO REHBERİ' },
+];
+---
+<Base footerSignature="wordmark">
+  <div class="home-page" data-home-highlights>
+    <section class="container hero" aria-labelledby="hero-title">
+      <div class="hero-grid">
+        <div class="hero-copy">
+          <p class="label hero-eyebrow">CAFER İHSAN ARPACI · ÇOK DİSİPLİNLİ DİJİTAL ÜRETİCİ</p>
+          <h1 class="display-xl" id="hero-title"><span class="hero-first-line">Fikirden yayına,</span><br /><Sel>tek elden.</Sel></h1>
+          <p class="body-l hero-description">{site.description}</p>
+          <div class="hero-actions"><Buton href="#secili-isler">İşleri gör</Buton>{import.meta.env.DEV && (hasCv ? <Buton href={cvPath} variant="secondary" download>CV indir</Buton> : <Buton variant="secondary" disabled aria-describedby="cv-todo">CV indir</Buton>)}</div>
+          {import.meta.env.DEV && !hasCv && <p class="caption hero-cv-todo" id="cv-todo">TODO: CV PDF eklenecek.</p>}
+        </div>
+        <div class="hero-collage" aria-hidden="true">
+          <div class="hero-mini hero-mini--tasarim"><Tasarim decorative /></div>
+          <div class="hero-mini hero-mini--video"><Video decorative coordinated initialHighlight /></div>
+          <div class="hero-mini hero-mini--kod"><Kod decorative /></div>
+        </div>
+      </div>
+      <div class="discipline-index" aria-label="Altı disiplin">{disciplines.map(({ label }) => <Etiket>{label}</Etiket>)}</div>
+    </section>
+
+    <section class="container home-section home-selected" aria-labelledby="secili-isler">
+      {selected.length ? <>
+        <div class="home-section-heading"><div><p class="label section-eyebrow">YAKINDAN BAK</p><h2 class="display" id="secili-isler">Seçili işler.</h2></div><a class="text-link focus-frame" href="/isler">Tüm işleri gör <span aria-hidden="true">→</span><SelDecoration /></a></div>
+        <div class="project-grid">{selected.map(project => <article class="project-list-item"><ProjeKarti {...publicProject(project)} /></article>)}</div>
+      </> : <p class="body-l" id="secili-isler">Vaka çalışmaları hazırlanıyor.</p>}
+    </section>
+
+    <section class="container home-section" aria-labelledby="disiplinler">
+      <div class="home-section-heading"><div><p class="label section-eyebrow">ÇALIŞMA ALANIM</p><h2 class="display" id="disiplinler">Altı disiplin,<br />tek masa.</h2></div><p class="section-description">Stratejiden son çıktıya, bir işin parçalarını aynı masada bir araya getiriyorum.</p></div>
+      <div class="discipline-grid">{panels.map((Component, index) => <div class="discipline-item"><Component coordinated={index === 2} /><a class="discipline-link focus-frame" href={`/isler/d/${disciplines[index].slug}`}>Bu alandaki işler <span aria-hidden="true">→</span><span class="sr-only"> · {disciplines[index].name}</span><SelDecoration /></a></div>)}</div>
+    </section>
+
+    <section class="container home-section home-numbers" aria-labelledby="rakamlar">
+      <div class="home-section-heading"><div><p class="label section-eyebrow">RAKAMLAR</p><h2 id="rakamlar">İşin sayılabilen tarafı.</h2></div></div>
+      <dl class="numbers-grid" style={`--number-columns: ${numberColumns}`}><div><dt>disiplin</dt><dd class="display">{disciplines.length}</dd></div>{liveCount > 0 && <div><dt>yayındaki proje</dt><dd class="display" data-live-project-count>{liveCount}</dd></div>}{repoCount !== null && repoCount > 0 && <div><dt>GitHub reposu</dt><dd class="display" data-repo-count>{repoCount}</dd></div>}</dl>
+      <p class="caption numbers-note">Proje sayısı, içerikte yayında olarak doğrulanan işlerden hesaplanır.{repoCount !== null && repoCount > 0 && ' Repo sayısı GitHub’dan alınır.'}</p>
+    </section>
+
+    <section class="container home-section" aria-labelledby="marka-ailesi">
+      <div class="home-section-heading"><div><p class="label section-eyebrow">AYNI YAKLAŞIM, FARKLI ALANLAR</p><h2 class="display" id="marka-ailesi">Marka ailesi.</h2></div></div>
+      <div class="family-grid">{family.map(brand => <a class="family-card focus-frame" href={brand.href} target={brand.href.startsWith('https:') ? '_blank' : undefined} rel={brand.href.startsWith('https:') ? 'noopener noreferrer' : undefined}><span class="label">{brand.label}</span><h3>{brand.name}</h3><p>{brand.description}</p>{brand.name !== site.brand && <span class="caption family-endorsement">Bir caferihsan.co girişimi</span>}<SelDecoration /></a>)}</div>
+    </section>
+
+    <section class="container home-section home-contact" aria-labelledby="iletisim">
+      <div class="contact-copy"><p class="label section-eyebrow">YENİ BİR ÇALIŞMA ALANI</p><h2 class="display" id="iletisim">Bir işi baştan sona birlikte yapalım.</h2><p class="body-l">Aklındaki işi anlat. Neye ihtiyaç olduğunu birlikte netleştirelim.</p><Buton href="/iletisim">Proje başlat</Buton></div>
+      <Panel title="PROJE NOTU" meta="İLETİŞİM" heading="span" class="contact-preview"><IletisimFormu id="home-contact" /></Panel>
+    </section>
+  </div>
+</Base>

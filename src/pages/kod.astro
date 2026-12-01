@@ -1,0 +1,18 @@
+---
+import Base from '../layouts/Base.astro';
+import RepoKarti from '../components/RepoKarti.astro';
+import Buton from '../components/Buton.astro';
+import { getRepos } from '../data/repos';
+const { repos, source } = await getRepos();
+const groups = [
+  { title: 'Müşteri siteleri', repos: repos.filter(repo => repo.name.toLowerCase().endsWith('.github.io')) },
+  { title: 'Uygulamalar ve araçlar', repos: repos.filter(repo => !repo.name.toLowerCase().endsWith('.github.io')) },
+];
+---
+<Base>
+  <div class="container standard-page">
+    <header class="page-intro"><p class="label">KOD · 04</p><h1 class="display">Kod.</h1><p class="body-l">Web siteleri, SEO ve küçük araçlar. Fikirden yayına, tek elden.</p><div class="page-actions"><Buton href="https://github.com/cefuchan" target="_blank" variant="secondary">GitHub profilini aç ↗</Buton></div></header>
+    {source === 'fallback' && repos.length > 0 && <p class="caption repo-source-note">Son kaydedilen depo listesi gösteriliyor. Güncel liste GitHub profilimde.</p>}
+    {repos.length ? groups.filter(group => group.repos.length).map(group => <section class="repo-group"><h2>{group.title}</h2><div class="repo-grid">{group.repos.map(repo => <RepoKarti repo={repo} />)}</div></section>) : <div class="repo-empty"><h2>{source === 'github' ? 'Henüz açık bir repo yok.' : 'Depo listesi şu anda yüklenemiyor.'}</h2><p>GitHub profilimi ziyaret edebilirsin.</p><Buton href="https://github.com/cefuchan" target="_blank" variant="secondary">GitHub profilini aç ↗</Buton></div>}
+  </div>
+</Base>

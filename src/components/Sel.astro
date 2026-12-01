@@ -1,0 +1,8 @@
+---
+import SelDecoration from './SelDecoration.astro';
+interface Props { class?: string; fosfor?: boolean; }
+const { class: className, fosfor = false } = Astro.props;
+---
+<span class:list={['sel', { 'sel--fosfor': fosfor }, className]}>
+  <slot /><SelDecoration />
+</span>

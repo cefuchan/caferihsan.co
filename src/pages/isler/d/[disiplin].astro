@@ -1,0 +1,12 @@
+---
+import IslerListesi from '../../../components/IslerListesi.astro';
+import { disciplines } from '../../../data/site';
+import { getProjects, type Project, type Discipline } from '../../../lib/projects';
+export async function getStaticPaths() {
+  const projects = await getProjects();
+  return disciplines.map(item => ({ params: { disiplin: item.slug }, props: { active: item.slug, projects } }));
+}
+interface Props { active: Discipline; projects: Project[]; }
+const { active, projects } = Astro.props;
+---
+<IslerListesi projects={projects} active={active} />

@@ -1,0 +1,15 @@
+---
+import Panel from '../Panel.astro';
+interface Props { decorative?: boolean; coordinated?: boolean; initialHighlight?: boolean; }
+const { decorative = false, coordinated = false, initialHighlight = false } = Astro.props;
+const panelClass = ['discipline-panel', coordinated ? 'video-managed' : '', initialHighlight ? 'has-highlight' : ''].filter(Boolean).join(' ');
+---
+<Panel title="VİDEO · 03" meta="TIMELINE" class={panelClass} animate="video" decorative={decorative}>
+  <div class="video-timeline" role="img" aria-label="Zaman cetveli; V1 ve V2 video izleri, A1 ses izi ve oynatma kafası.">
+    <div class="timeline-ruler label" aria-hidden="true"><span>00:00</span><span>00:05</span><span>00:10</span></div>
+    <div class="timeline-track" aria-hidden="true"><span class="label">V1</span><div class="timeline-clips"><span class="clip clip--intro">Giriş</span><span class="clip clip--scene">Plan</span><span class="clip clip--outro"></span></div></div>
+    <div class="timeline-track" aria-hidden="true"><span class="label">V2</span><div class="timeline-clips"><span class="clip clip--title">Başlık</span><span class="clip clip--overlay">Detay</span></div></div>
+    <div class="timeline-track" aria-hidden="true"><span class="label">A1</span><div class="timeline-clips"><span class="clip clip--audio">Ses</span></div></div>
+    <span class="video-playhead" aria-hidden="true"></span>
+  </div>
+</Panel>

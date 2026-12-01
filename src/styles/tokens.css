@@ -1,0 +1,25 @@
+:root, [data-theme="light"] {
+  --kagit:#F3F2EE; --duman:#E4E3DE; --gece:#121318; --gece-2:#1D1F26;
+  --kursun:#5E6068; --kursun-acik:#9A9CA6; --cizgi:#D3D2CC; --cizgi-koyu:#2C2E36;
+  --secim:#2D4BFF; --secim-acik:#7C8CFF; --fosfor:#E4FF3A;
+  --surface:var(--kagit); --surface-2:var(--duman);
+  --ink:var(--gece); --ink-muted:var(--kursun);
+  --line:var(--cizgi);
+  --accent:var(--secim); --accent-fill:var(--secim); --on-accent:var(--kagit);
+  --highlight:var(--fosfor); --on-highlight:var(--gece);
+  --shadow-panel:0 1px 0 rgba(18,19,24,.04),0 12px 32px -12px rgba(18,19,24,.18);
+  --font-display:"Bricolage Grotesque",system-ui,sans-serif;
+  --font-sans:"Instrument Sans",system-ui,sans-serif;
+  --font-mono:"JetBrains Mono",ui-monospace,monospace;
+  --space-1:4px; --space-2:8px; --space-3:12px; --space-4:16px;
+  --space-5:24px; --space-6:40px; --space-7:64px; --space-8:128px;
+  --radius-sm:4px; --radius-md:10px; --radius-full:999px;
+  --stroke-hair:1px; --stroke-select:2px; --handle:8px;
+}
+[data-theme="dark"] {
+  --surface:var(--gece); --surface-2:var(--gece-2);
+  --ink:var(--kagit); --ink-muted:var(--kursun-acik);
+  --line:var(--cizgi-koyu);
+  --accent:var(--secim-acik); --accent-fill:var(--secim);
+  --shadow-panel:0 12px 32px -12px rgba(0,0,0,.6);
+}

@@ -1,0 +1,48 @@
+---
+import { navigation } from '../data/site';
+import Cetvel from './Cetvel.astro';
+import TemaDugmesi from './TemaDugmesi.astro';
+import SelDecoration from './SelDecoration.astro';
+const current = Astro.url.pathname.replace(/\/$/, '') || '/';
+---
+<Cetvel />
+<header class="site-header">
+  <div class="container header-row">
+    <a class="brand focus-frame" href="/" aria-label="caferihsan.co — Ana sayfa">
+      <!-- Dosya adları yazı rengini tanımlar: gece = koyu yazı. SVG’ler değişmedi. -->
+      <img class="logo-light" src="/brand/wordmark-gece.svg" width="206" height="30" alt="caferihsan.co" fetchpriority="high" />
+      <img class="logo-dark" src="/brand/wordmark-kagit.svg" width="206" height="30" alt="caferihsan.co" />
+      <SelDecoration />
+    </a>
+    <div class="header-actions">
+      <nav class="desktop-nav" aria-label="Ana menü">
+        {navigation.map(({ label, href }) => (
+          <a class="nav-link focus-frame" href={href} aria-current={current === href ? 'page' : undefined}>{label}<SelDecoration /></a>
+        ))}
+      </nav>
+      <TemaDugmesi />
+      <button type="button" class="menu-toggle focus-frame" aria-controls="mobile-menu" aria-expanded="false" hidden>Menü<SelDecoration /></button>
+    </div>
+  </div>
+</header>
+<dialog id="mobile-menu" class="mobile-menu" aria-label="Ana menü">
+  <div class="container mobile-menu-inner">
+    <div class="mobile-menu-top">
+      <a class="brand focus-frame" href="/" aria-label="caferihsan.co — Ana sayfa">
+        <img class="logo-light" src="/brand/wordmark-gece.svg" width="206" height="30" alt="caferihsan.co" />
+        <img class="logo-dark" src="/brand/wordmark-kagit.svg" width="206" height="30" alt="caferihsan.co" />
+        <SelDecoration />
+      </a>
+      <button class="menu-close focus-frame" type="button" autofocus>Menüyü kapat<SelDecoration /></button>
+    </div>
+    <nav aria-label="Mobil ana menü">
+      {navigation.map(({ label, href }, index) => (
+        <a class="focus-frame" href={href} aria-current={current === href ? 'page' : undefined}><span class="label" aria-hidden="true">0{index + 1}</span>{label}<SelDecoration /></a>
+      ))}
+    </nav>
+    <p class="label">FİKİRDEN YAYINA, TEK ELDEN.</p>
+  </div>
+</dialog>
+<script>
+  import '../scripts/interface';
+</script>

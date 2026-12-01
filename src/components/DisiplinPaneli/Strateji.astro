@@ -1,0 +1,12 @@
+---
+import Panel from '../Panel.astro';
+interface Props { decorative?: boolean; }
+const { decorative = false } = Astro.props;
+---
+<Panel title="STRATEJİ · 01" meta="PANO" class="discipline-panel" decorative={decorative}>
+  <div class="strategy-board">
+    <div class="board-column"><p class="caption">Sorun</p><span class="board-card">Dağınık anlatı</span><span class="board-card">Kopuk kanallar</span></div>
+    <div class="board-column"><p class="caption">Hedef</p><span class="board-card board-card--selected">Tek mesaj</span><span class="board-card">Net yön</span></div>
+    <div class="board-column"><p class="caption">Kanal</p><span class="board-card">Web</span><span class="board-card">Sosyal</span></div>
+  </div>
+</Panel>

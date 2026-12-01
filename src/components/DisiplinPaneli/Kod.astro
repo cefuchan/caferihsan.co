@@ -1,0 +1,17 @@
+---
+import Panel from '../Panel.astro';
+interface Props { decorative?: boolean; }
+const { decorative = false } = Astro.props;
+---
+<Panel title="KOD · 04" meta="HTML · ÖRNEK" class="discipline-panel" animate="code" decorative={decorative}>
+  <div class="code-editor">
+    <p class="caption editor-file">head.html</p>
+    <ol class="editor-lines code" aria-label="Örnek canonical ve dil bağlantıları">
+      <li><code><span class="syntax-muted">&lt;</span><span class="syntax-accent">link</span> rel="canonical"</code></li>
+      <li><code>  href="https://deccrane.com/" <span class="syntax-muted">/&gt;</span></code></li>
+      <li><code><span class="syntax-muted">&lt;</span><span class="syntax-accent">link</span> rel="alternate"</code></li>
+      <li><code>  hreflang="tr"</code></li>
+      <li><code>  href="https://deccrane.com/" <span class="syntax-muted">/&gt;</span><span class="editor-cursor" aria-hidden="true"></span></code></li>
+    </ol>
+  </div>
+</Panel>

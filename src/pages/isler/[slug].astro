@@ -1,0 +1,46 @@
+---
+import { Picture } from 'astro:assets';
+import { render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import Buton from '../../components/Buton.astro';
+import Panel from '../../components/Panel.astro';
+import Etiket from '../../components/Etiket.astro';
+import SelDecoration from '../../components/SelDecoration.astro';
+import { disciplines } from '../../data/site';
+import { getProjects, publicProject, type Project } from '../../lib/projects';
+export async function getStaticPaths() {
+  const projects = await getProjects();
+  return projects.map((project, index) => ({ params: { slug: project.data.slug }, props: { project, next: projects[(index + 1) % projects.length] } }));
+}
+interface Props { project: Project; next?: Project; }
+const { project, next } = Astro.props;
+const data = publicProject(project);
+const { Content } = await render(project);
+const nextData = next ? publicProject(next) : undefined;
+const domain = data.musteriAdiGizli ? 'MÜŞTERİ ADI GİZLİ' : data.canli ? new URL(data.canli).hostname : data.marka ?? data.sektor;
+---
+<Base noindex={data.taslak}>
+  <article class="container case-page">
+    <nav class="case-breadcrumb caption" aria-label="İçerik yolu"><a class="focus-frame" href="/isler">İşler<SelDecoration /></a><span aria-hidden="true">/</span><span>{data.title}</span></nav>
+    <header class="case-intro">
+      <div class="case-kicker"><div class="case-tags">{data.disiplinler.map(slug => <Etiket href={`/isler/d/${slug}`}>{disciplines.find(item => item.slug === slug)?.label.split(' · ')[0]}</Etiket>)}</div><p class="label">{data.yil ?? 'TODO: YIL'} · {data.sektor}{data.marka && ` · ${data.marka}`}</p></div>
+      <h1>{data.title}</h1>
+      <p class="body-l">{data.ozet}</p>
+      <div class="case-status">{data.taslak && <Etiket>İÇERİK TASLAĞI</Etiket>}{data.durum === 'devam-ediyor' && <Etiket>DEVAM EDİYOR</Etiket>}</div>
+      <div class="case-actions">{data.canli && <Buton href={data.canli} target="_blank">Canlı siteyi aç ↗</Buton>}{data.kod && <Buton href={data.kod} target="_blank" variant="secondary">Kodu gör ↗</Buton>}</div>
+    </header>
+    <Panel title={domain} meta="KAPAK" heading="span" class="case-cover-panel">
+      <div class="case-cover">
+        {data.kapak ? <Picture src={data.kapak} alt={data.kapakTaslak ? '' : data.kapakAlt ?? data.title} widths={[640, 1200, 1600]} sizes="(max-width: 1279px) 100vw, 1200px" formats={['avif', 'webp']} width={1600} height={1000} loading="lazy" /> : <div class="cover-pending"><p class="label">GİZLİ PROJE</p></div>}
+        {data.kapakTaslak && !data.musteriAdiGizli && <span class="draft-cover-label label">TODO: KAPAK GÖRSELİ</span>}
+      </div>
+    </Panel>
+    <dl class="case-facts"><div><dt class="label">ROLÜM</dt><dd>{data.rol}</dd></div><div><dt class="label">SÜRE</dt><dd>{data.sure ?? 'TODO: Süre'}</dd></div><div><dt class="label">ARAÇLAR</dt><dd>{data.araclar.length ? data.araclar.join(', ') : 'Paylaşılacak bilgi yok.'}</dd></div><div><dt class="label">TESLİM</dt><dd>{data.teslim ?? 'TODO: Teslim'}</dd></div></dl>
+    <div class="case-content prose">
+      {data.musteriAdiGizli ? <><h2>Sorun</h2><p>Müşteri bilgileri gizli. Paylaşılabilecek kapsam eklenecek.</p><h2>Ne yaptım</h2><p>İçerik, yayın iznine göre paylaşılacak.</p></> : <Content />}
+      <section aria-labelledby="case-outputs"><h2 id="case-outputs">Çıktılar</h2>{data.gorseller?.length ? <div class="case-gallery">{data.gorseller.map((image, index) => <Panel title={`ÇIKTI · ${index + 1}`} heading="span"><Picture src={image} alt={`${data.title} — çıktı ${index + 1}`} formats={['avif', 'webp']} widths={[640, 1000]} sizes="(max-width: 767px) 100vw, 800px" loading="lazy" /></Panel>)}</div> : <p>{data.musteriAdiGizli ? 'Görseller yayın iznine göre paylaşılacak.' : 'TODO: Ekran görüntüleri ve diğer teslimler eklenecek.'}</p>}</section>
+      <section aria-labelledby="case-results"><h2 id="case-results">Sonuç</h2>{data.sonuc?.length ? <ul class="case-results">{data.sonuc.map(item => <li><p>{item.metin}</p>{(item.kaynak || item.tarih) && <p class="caption">{item.kaynak && (/^https?:\/\//.test(item.kaynak) ? <a class="focus-frame" href={item.kaynak} target="_blank" rel="noopener noreferrer">Kaynak<SelDecoration /></a> : <span>Kaynak: {item.kaynak}</span>)}{item.tarih && <span> · Tarih: {item.tarih}</span>}</p>}</li>)}</ul> : <p>{data.musteriAdiGizli ? 'Sonuç bilgisi yayın iznine göre paylaşılacak.' : 'TODO: Doğrulanmış nitel sonuç veya gerçek ölçüm, kaynak ve tarih eklenecek.'}</p>}</section>
+    </div>
+    {next && nextData && <nav class="case-next" aria-label="Sıradaki iş"><p class="label">SIRADAKİ İŞ</p><a class="focus-frame" href={`/isler/${next.data.slug}`}><span>{nextData.title}</span><span aria-hidden="true">→</span><SelDecoration /></a></nav>}
+  </article>
+</Base>

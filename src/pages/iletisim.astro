@@ -1,0 +1,15 @@
+---
+import Base from '../layouts/Base.astro';
+import Panel from '../components/Panel.astro';
+import IletisimFormu from '../components/IletisimFormu.astro';
+import SelDecoration from '../components/SelDecoration.astro';
+import { getSocials } from '../data/site';
+const email = import.meta.env.CONTACT_EMAIL?.trim();
+const hasEmail = email && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+---
+<Base>
+  <div class="container standard-page">
+    <header class="page-intro"><p class="label">İLETİŞİM · YENİ BİR İŞ</p><h1 class="display">Birlikte<br />başlayalım.</h1><p class="body-l">Aklındaki işi, ihtiyacını ve varsa zaman planını anlat. Bir sonraki adımı birlikte netleştirelim.</p></header>
+    <div class="contact-page-grid"><Panel title="MESAJIN" meta="İLETİŞİM" heading="span"><IletisimFormu id="contact-page" /></Panel><aside class="contact-details"><h2>Doğrudan iletişim.</h2><p class="label">E-POSTA</p>{hasEmail ? <a class="text-link focus-frame contact-email" href={`mailto:${email}`}>{email}<SelDecoration /></a> : <p class="caption">TODO: İletişim e-posta adresi.</p>}<p class="contact-details-copy">Sosyal profillerimden de ulaşabilirsin.</p><nav aria-label="İletişim için sosyal profiller">{getSocials().map(profile => <a class="text-link focus-frame" href={profile.href} target="_blank" rel="noopener noreferrer">{profile.label} ↗<SelDecoration /></a>)}</nav></aside></div>
+  </div>
+</Base>

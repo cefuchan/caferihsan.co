@@ -1,0 +1,24 @@
+---
+import SelDecoration from './SelDecoration.astro';
+interface Props {
+  href?: string;
+  variant?: 'primary' | 'secondary' | 'quiet';
+  type?: 'button' | 'submit' | 'reset';
+  disabled?: boolean;
+  download?: boolean | string;
+  target?: '_blank' | '_self';
+  class?: string;
+  id?: string;
+  name?: string;
+  value?: string;
+  'aria-label'?: string;
+  'aria-describedby'?: string;
+}
+const { href, variant = 'primary', type = 'button', disabled = false, download, target, class: className, ...attributes } = Astro.props;
+const classes = ['button', `button-${variant}`, 'focus-frame', className];
+---
+{href && !disabled ? (
+  <a class:list={classes} href={href} download={download} target={target} rel={target === '_blank' ? 'noopener noreferrer' : undefined} {...attributes}><slot /><SelDecoration /></a>
+) : (
+  <button class:list={classes} type={type} disabled={disabled} {...attributes}><slot /><SelDecoration /></button>
+)}

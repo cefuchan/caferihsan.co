@@ -1,0 +1,17 @@
+---
+import Panel from './Panel.astro';
+import SelDecoration from './SelDecoration.astro';
+import type { Repository } from '../lib/github';
+interface Props { repo: Repository; }
+const { repo } = Astro.props;
+const customer = repo.name.toLowerCase().endsWith('.github.io');
+const dateFormat = new Intl.DateTimeFormat('tr-TR', { day: '2-digit', month: 'short', year: 'numeric', timeZone: 'Europe/Istanbul' });
+---
+<Panel title={customer ? 'MÜŞTERİ SİTESİ' : 'KOD · 04'} meta={repo.featured ? 'ÖNE ÇIKAN' : 'GITHUB'} heading="span" class="repo-panel">
+  <div class="repo-body">
+    <h3>{repo.name}</h3>
+    {repo.description && <p>{repo.description}</p>}
+    <div class="repo-meta caption"><span>{repo.language ?? 'Dil belirtilmemiş'}</span><span>{repo.updated_at ? <>Güncelleme: <time datetime={repo.updated_at}>{dateFormat.format(new Date(repo.updated_at))}</time></> : 'Güncelleme bilgisi yok'}</span>{repo.stargazers_count > 0 && <span>{repo.stargazers_count} yıldız</span>}</div>
+    <div class="repo-links"><a class="text-link focus-frame" href={repo.html_url} target="_blank" rel="noopener noreferrer">Kodu gör <span aria-hidden="true">↗</span><SelDecoration /></a>{repo.homepage && <a class="text-link focus-frame" href={repo.homepage} target="_blank" rel="noopener noreferrer">Canlı siteyi aç ↗<SelDecoration /></a>}</div>
+  </div>
+</Panel>

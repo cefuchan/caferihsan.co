@@ -1,0 +1,38 @@
+---
+import Base from '../layouts/Base.astro';
+import Etiket from './Etiket.astro';
+import ProjeKarti from './ProjeKarti.astro';
+import Buton from './Buton.astro';
+import { disciplines } from '../data/site';
+import { filterProjects, publicProject, type Project, type Discipline } from '../lib/projects';
+interface Props { projects: Project[]; active?: Discipline; }
+const { projects, active } = Astro.props;
+const selected = disciplines.find(item => item.slug === active);
+const filtered = filterProjects(projects, active);
+---
+<Base>
+  <div class="container works-page" data-works-list data-client-filter={!active ? '' : undefined}>
+    <header class="page-intro">
+      <p class="label">ÇALIŞMA ALANI · İŞLER</p>
+      <h1 class="display">{selected ? `${selected.name} işleri.` : 'Fikirlerin çıktıları.'}</h1>
+      <p class="body-l">Bir işin hangi parçalarında çalıştığımı, kapsamını ve çıktısını burada bulabilirsin.</p>
+    </header>
+    <nav class="works-filters" aria-label="İşleri disipline göre filtrele">
+      <Etiket href="/isler" filter="" active={!active}>TÜMÜ</Etiket>
+      {disciplines.map(item => <Etiket href={`/isler/d/${item.slug}`} filter={item.slug} active={active === item.slug}>{item.label.split(' · ')[0]}</Etiket>)}
+    </nav>
+    <div class="works-summary"><p class="label" data-works-count role="status" aria-live="polite">{filtered.length} iş</p>{projects.some(project => project.data.taslak) && <p class="caption">Vaka içerikleri taslak; eksik bilgiler TODO olarak işaretli.</p>}</div>
+    <h2 class="sr-only">Proje listesi</h2>
+    <div class="project-grid">
+      {filtered.map((project, index) => <article class="project-list-item" data-project-disciplines={project.data.disiplinler.join(' ')}><ProjeKarti {...publicProject(project)} priority={index < 2} /></article>)}
+    </div>
+    <div class="works-empty" data-works-empty hidden={filtered.length > 0}>
+      <p class="body-l">Bu filtrede henüz iş yok.</p>
+      <Buton href="/isler" variant="secondary">Tüm işleri gör</Buton>
+    </div>
+    <noscript><p class="caption works-noscript">Filtre bağlantıları ayrı statik sayfaları açar; JavaScript gerekmez.</p></noscript>
+  </div>
+</Base>
+<script>
+  import '../scripts/filters';
+</script>

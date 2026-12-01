@@ -1,0 +1,20 @@
+---
+import Panel from '../Panel.astro';
+interface Props { decorative?: boolean; }
+const { decorative = false } = Astro.props;
+---
+<Panel title="SEO · 05" meta="ÖRNEK" class="discipline-panel" animate="seo" decorative={decorative}>
+  <div class="search-workspace">
+    <div class="serp-result">
+      <span class="caption">deccrane.com</span>
+      <p class="serp-title">DEC Crane kurumsal sitesi</p>
+      <p class="caption">Türkçe ve İngilizce kurumsal tanıtım.</p>
+    </div>
+    <div class="ai-answer">
+      <p class="label">AI YANITI · ÖRNEK</p>
+      <p class="caption ai-line">GEO: yapay zekâ aramalarında görünürlük.</p>
+      <p class="caption ai-line">Açık içerik, anlaşılır kaynak.</p>
+      <p class="caption ai-line">Kaynak: <strong>deccrane.com</strong></p>
+    </div>
+  </div>
+</Panel>

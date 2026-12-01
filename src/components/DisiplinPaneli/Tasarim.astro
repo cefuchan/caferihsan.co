@@ -1,0 +1,17 @@
+---
+import Panel from '../Panel.astro';
+import Sel from '../Sel.astro';
+interface Props { decorative?: boolean; }
+const { decorative = false } = Astro.props;
+---
+<Panel title="TASARIM · 02" meta="ARTBOARD" class="discipline-panel" decorative={decorative}>
+  <div class="design-workspace">
+    <div class="design-page">
+      <span class="design-nav" aria-hidden="true"></span>
+      <Sel class="design-selection"><span>Fikir.<br />Biçim.</span></Sel>
+      <span class="design-line" aria-hidden="true"></span><span class="design-line design-line--short" aria-hidden="true"></span>
+      <span class="design-block" aria-hidden="true"></span>
+    </div>
+    <span class="label design-dimensions">150 × 56</span>
+  </div>
+</Panel>

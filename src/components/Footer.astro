@@ -1,0 +1,19 @@
+---
+import { getSocials } from '../data/site';
+import SelDecoration from './SelDecoration.astro';
+const year = new Date().getFullYear();
+interface Props { signature?: 'monogram' | 'wordmark'; }
+const { signature = 'monogram' } = Astro.props;
+---
+<footer class="site-footer">
+  <div class="container footer-top">
+    <a class:list={['footer-signature', 'focus-frame', { 'footer-signature--wordmark': signature === 'wordmark' }]} href="/" aria-label="caferihsan.co — Fikirden yayına, tek elden. — Ana sayfa">
+      {signature === 'wordmark' ? <><img class="logo-light" src="/brand/wordmark-gece.svg" width="206" height="30" alt="" loading="lazy" /><img class="logo-dark" src="/brand/wordmark-kagit.svg" width="206" height="30" alt="" loading="lazy" /></> : <><img class="logo-light" src="/brand/monogram-kagit.svg" width="44" height="44" alt="" loading="lazy" /><img class="logo-dark" src="/brand/monogram-gece.svg" width="44" height="44" alt="" loading="lazy" /></>}
+      <span>Fikirden yayına,<br />tek elden.</span><SelDecoration />
+    </a>
+    <nav aria-label="Sosyal profiller">
+      {getSocials().map(({ label, href }) => <a class="focus-frame" href={href} target="_blank" rel="noopener noreferrer">{label}<span class="sr-only"> (yeni sekmede açılır)</span><SelDecoration /></a>)}
+    </nav>
+  </div>
+  <div class="container footer-bottom"><span class="caption">© {year} caferihsan.co</span><span class="label">ANKARA, TÜRKİYE</span></div>
+</footer>

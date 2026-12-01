@@ -1,0 +1,16 @@
+---
+import Panel from '../Panel.astro';
+interface Props { decorative?: boolean; }
+const { decorative = false } = Astro.props;
+---
+<Panel title="REKLAM · 06" meta="ÖRNEK" class="discipline-panel" decorative={decorative}>
+  <div class="ad-workspace">
+    <table class="ad-table">
+      <caption class="sr-only">Örnek reklam tablosu. Gerçek kampanya verisi bulunmuyor. TO: tıklama oranı.</caption>
+      <colgroup><col class="ad-campaign" /><col class="ad-impressions" /><col class="ad-rate" /><col class="ad-status" /></colgroup>
+      <thead><tr><th scope="col">Kampanya</th><th scope="col">Gösterim</th><th scope="col"><abbr title="Tıklama oranı">TO</abbr></th><th scope="col">Durum</th></tr></thead>
+      <tbody>{['Tanıtım', 'Erişim', 'Arama'].map(name => <tr><th scope="row">{name}</th><td>—</td><td>—</td><td>Örnek</td></tr>)}</tbody>
+    </table>
+    <p class="caption ad-note">Gerçek veri geldiğinde doldurulacak.</p>
+  </div>
+</Panel>

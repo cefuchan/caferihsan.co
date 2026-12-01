@@ -1,0 +1,22 @@
+---
+interface Props {
+  title: string;
+  meta?: string;
+  class?: string;
+  decorative?: boolean;
+  heading?: 'h3' | 'span';
+  animate?: 'video' | 'code' | 'seo';
+}
+const { title, meta, class: className, decorative = false, heading: Heading = 'h3', animate } = Astro.props;
+---
+<div class:list={['panel', className]} aria-hidden={decorative ? 'true' : undefined} data-panel-animate={animate}>
+  <div class="panel-bar">
+    <Heading class="label panel-title">{title}</Heading>
+    {meta && <span class="label panel-meta">{meta}</span>}
+    <slot name="meta" />
+  </div>
+  <div class="panel-content"><slot /></div>
+</div>
+<script>
+  import '../scripts/panels';
+</script>

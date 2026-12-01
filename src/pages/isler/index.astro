@@ -1,0 +1,6 @@
+---
+import IslerListesi from '../../components/IslerListesi.astro';
+import { getProjects } from '../../lib/projects';
+const projects = await getProjects();
+---
+<IslerListesi projects={projects} />

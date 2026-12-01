@@ -1,0 +1,17 @@
+---
+import { existsSync } from 'node:fs';
+import Base from '../layouts/Base.astro';
+import Panel from '../components/Panel.astro';
+import Buton from '../components/Buton.astro';
+const cvPath = '/cv/cafer-ihsan-arpaci-cv.pdf';
+const hasCv = existsSync(`public${cvPath}`);
+const tools = ['Figma', 'Adobe Premiere / After Effects', 'CapCut', 'HTML / CSS / JS', 'Astro', 'Search Console', 'GA4', 'Meta Ads', 'Google Ads'];
+---
+<Base>
+  <div class="container standard-page about-page">
+    <header class:list={['about-intro', { 'about-intro--text-only': import.meta.env.PROD }]}><div class="page-intro"><p class="label">HAKKIMDA · ANKARA</p><h1 class="display">Cafer İhsan<br />Arpacı.</h1><p class="body-l">Ankara'da yaşıyorum. Bir ajansta dijital pazarlama, tasarım ve sosyal medya tarafında çalışıyorum; Kaptan Tech Digital ile web ve reklam projeleri yürütüyorum; eniyiseofirmasi.com'da SEO ve GEO üzerine rehberler yazıyorum. Bir işin bütün parçalarını yapabildiğim için parçalar arasında kopukluk olmuyor.</p>{(hasCv || import.meta.env.DEV) && <div class="page-actions">{hasCv ? <Buton href={cvPath} download variant="secondary">CV indir</Buton> : <Buton disabled variant="secondary" aria-describedby="about-cv-todo">CV indir</Buton>}</div>}{import.meta.env.DEV && !hasCv && <p class="caption cv-note" id="about-cv-todo">TODO: CV PDF eklenecek.</p>}</div>{import.meta.env.DEV && <Panel title="PORTRE" meta="caferihsan.co" heading="span"><div class="portrait-pending"><span class="label">TODO: FOTOĞRAF</span></div></Panel>}</header>
+    {import.meta.env.DEV && <section class="about-section" aria-labelledby="zaman-cizelgesi"><p class="label section-eyebrow">SÜREÇ</p><h2 id="zaman-cizelgesi">Zaman çizelgesi.</h2><ol class="career-timeline">{Array.from({ length: 3 }, () => <li><span class="label">TODO: TARİH</span><div><h3>TODO: Dönüm noktası</h3><p>TODO: Bu dönemdeki çalışma ve rol bilgisi.</p></div></li>)}</ol></section>}
+    <section class="about-section" aria-labelledby="araclar"><p class="label section-eyebrow">ARAÇ KUTUM</p><h2 id="araclar">İşi yaparken.</h2><ul class="tools-grid">{tools.map(tool => <li>{tool}</li>)}</ul></section>
+    <section class="about-section about-next"><h2>Çıktılara bak.</h2><p>Farklı disiplinlerin aynı işte nasıl birleştiğini projelerde görebilirsin.</p><Buton href="/isler">İşleri gör</Buton></section>
+  </div>
+</Base>

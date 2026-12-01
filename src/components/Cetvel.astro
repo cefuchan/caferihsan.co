@@ -1,0 +1,5 @@
+<div class="ruler" aria-hidden="true">
+  {Array.from({ length: 301 }, (_, index) => (
+    <span class:list={['ruler-tick', { 'ruler-tick--major': index % 10 === 0 }]}></span>
+  ))}
+</div>

@@ -1,0 +1,29 @@
+---
+import { disciplines } from '../data/site';
+import { formspreeEndpoint } from '../lib/contact';
+import SelDecoration from './SelDecoration.astro';
+import Buton from './Buton.astro';
+interface Props { id: string; }
+const { id } = Astro.props;
+const endpoint = formspreeEndpoint(import.meta.env.FORMSPREE_ID);
+---
+<form id={id} class="contact-form" method="POST" action={endpoint} data-contact-form data-ready={endpoint ? 'true' : 'false'} aria-describedby={!endpoint ? `${id}-unavailable` : undefined}>
+  <input type="hidden" name="_subject" value="caferihsan.co · Yeni proje mesajı" />
+  <div class="form-trap" aria-hidden="true"><label>Bu alanı boş bırak<input type="text" name="_gotcha" tabindex="-1" autocomplete="off" /></label></div>
+  {!endpoint && <p class="form-unavailable caption" id={`${id}-unavailable`}>Form şu anda kullanılamıyor. Sosyal profillerim üzerinden iletişime geçebilirsin.</p>}
+  <fieldset class="contact-fields" data-form-fields disabled={!endpoint}>
+    <legend class="sr-only">İletişim bilgileri ve mesaj</legend>
+    <div class="form-row">
+      <label class="form-field" for={`${id}-name`}><span class="label">AD</span><span class="control-frame"><input id={`${id}-name`} name="ad" type="text" autocomplete="name" required maxlength="120" /><SelDecoration /></span></label>
+      <label class="form-field" for={`${id}-email`}><span class="label">E-POSTA</span><span class="control-frame"><input id={`${id}-email`} name="email" type="email" autocomplete="email" required maxlength="254" /><SelDecoration /></span></label>
+    </div>
+    <label class="form-field" for={`${id}-message`}><span class="label">MESAJ</span><span class="control-frame"><textarea id={`${id}-message`} name="mesaj" rows="5" required maxlength="5000"></textarea><SelDecoration /></span></label>
+    <fieldset class="discipline-choices"><legend>Hangi disiplinler?</legend><div>{disciplines.map(item => <label class="discipline-choice focus-frame"><input type="checkbox" name="disiplinler[]" value={item.name} /><span>{item.label.split(' · ')[0]}</span><SelDecoration /></label>)}</div></fieldset>
+    <Buton type="submit" disabled={!endpoint}>Mesajı gönder</Buton>
+  </fieldset>
+  <p class="form-feedback focus-frame" data-form-feedback role="status" aria-live="polite" tabindex="-1" hidden><span data-form-message></span><SelDecoration /></p>
+  <noscript>{endpoint && <p class="caption form-native-note">Gönderimden sonra Formspree’nin onay veya hata sayfası açılır.</p>}</noscript>
+</form>
+<script>
+  import '../scripts/contact-form';
+</script>

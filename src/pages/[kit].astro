@@ -1,0 +1,20 @@
+---
+import Base from '../layouts/Base.astro';
+import KitTema from '../components/KitTema.astro';
+import Buton from '../components/Buton.astro';
+// Astro ignores page filenames starting with `_`; generate only the /_kit route.
+export function getStaticPaths() {
+  return import.meta.env.DEV ? [{ params: { kit: '_kit' } }] : [];
+}
+---
+<Base noindex showFooter={false}>
+  <div class="container kit-intro" id="kit-aciklama">
+    <p class="label">caferihsan.co · KİMLİK v3</p>
+    <h1>Bileşen kiti.</h1>
+    <p class="body-l">Aynı çalışma alanı, iki tema. Butonlar, etiketler, paneller ve proje kartı.</p>
+    <p class="caption">Paneller temsili arayüzlerdir; gerçek reklam verisi veya arama sonucu göstermez. Disiplin bağlantıları ilgili statik iş listelerini açar.</p>
+    <div class="kit-actions"><Buton href="#theme-light" variant="secondary">Kâğıt</Buton><Buton href="#theme-dark" variant="secondary">Gece</Buton></div>
+  </div>
+  <KitTema theme="light" />
+  <KitTema theme="dark" />
+</Base>
