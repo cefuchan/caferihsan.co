@@ -6,6 +6,7 @@ import Buton from '../../components/Buton.astro';
 import Panel from '../../components/Panel.astro';
 import Etiket from '../../components/Etiket.astro';
 import SelDecoration from '../../components/SelDecoration.astro';
+import ProjeKapagi from '../../components/ProjeKapagi.astro';
 import { disciplines } from '../../data/site';
 import { getProjects, publicProject, type Project } from '../../lib/projects';
 export async function getStaticPaths() {
@@ -30,10 +31,7 @@ const domain = data.musteriAdiGizli ? 'MÜŞTERİ ADI GİZLİ' : data.canli ? ne
       <div class="case-actions">{data.canli && <Buton href={data.canli} target="_blank">Canlı siteyi aç ↗</Buton>}{data.kod && <Buton href={data.kod} target="_blank" variant="secondary">Kodu gör ↗</Buton>}</div>
     </header>
     <Panel title={domain} meta="KAPAK" heading="span" class="case-cover-panel">
-      <div class="case-cover">
-        {data.kapak ? <Picture src={data.kapak} alt={data.kapakTaslak ? '' : data.kapakAlt ?? data.title} widths={[640, 1200, 1600]} sizes="(max-width: 1279px) 100vw, 1200px" formats={['avif', 'webp']} width={1600} height={1000} loading="lazy" /> : <div class="cover-pending"><p class="label">GİZLİ PROJE</p></div>}
-        {data.kapakTaslak && !data.musteriAdiGizli && <span class="draft-cover-label label">TODO: KAPAK GÖRSELİ</span>}
-      </div>
+      <ProjeKapagi slug={data.slug} title={data.title} domain={domain} labels={data.disiplinler.map(slug=>disciplines.find(item=>item.slug===slug)?.name ?? slug)} hidden={data.musteriAdiGizli} />
     </Panel>
     <dl class="case-facts"><div><dt class="label">ROLÜM</dt><dd>{data.rol}</dd></div><div><dt class="label">SÜRE</dt><dd>{data.sure ?? 'TODO: Süre'}</dd></div><div><dt class="label">ARAÇLAR</dt><dd>{data.araclar.length ? data.araclar.join(', ') : 'Paylaşılacak bilgi yok.'}</dd></div><div><dt class="label">TESLİM</dt><dd>{data.teslim ?? 'TODO: Teslim'}</dd></div></dl>
     <div class="case-content prose">

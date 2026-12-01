@@ -1,0 +1,22 @@
+{
+  "dec-crane": {
+    "url": "https://deccrane.com",
+    "status": "captured"
+  },
+  "vosso-mobilya": {
+    "url": "https://vosso.com.tr",
+    "status": "captured"
+  },
+  "dolfin": {
+    "url": null,
+    "status": "unconfigured"
+  },
+  "eniyiseofirmasi": {
+    "url": "https://eniyiseofirmasi.com",
+    "status": "unavailable"
+  },
+  "biletopya": {
+    "url": null,
+    "status": "unconfigured"
+  }
+}

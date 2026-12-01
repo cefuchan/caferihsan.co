@@ -1,5 +1,9 @@
 # caferihsan.co — Kimlik v3
 
+Güncel içerik/düzen: [DOLULUK_RAPORU.md](DOLULUK_RAPORU.md). Otomatik proje kapakları, Video/SEO uzmanlık bantları, dört çalışma adımı, 200vh disiplin akışı ve açıklamalı sayaç panelleri eklendi. Kullanıcının CV PDF’i `/cv/cafer-ihsan-arpaci-cv.pdf` adresinde; Hero ve Hakkımda indirme bağlantıları açık. Aşağıdaki aşama notları tarihçedir. GitHub deposu artık mevcut: https://github.com/cefuchan/caferihsan.co.
+
+Güncel çalışma alanı animasyonları: [WORKSPACE_RAPORU.md](WORKSPACE_RAPORU.md). Kelime maskeleri, masaüstü sticky/FLIP, parallax, sayaç ve kart çerçeveleri hazır. Toplam animasyon JS'i 3.298 bayt gzip; son mobil ana sayfa Lighthouse performansı 99, CLS 0. İşlev testi: `npm run verify:workspace`. Önceki basit reveal aşaması tarihçesi: [SCROLL_RAPORU.md](SCROLL_RAPORU.md).
+
 Aşama 1–6 onaylandı. Cila uygulandı; hedef hosting GitHub Pages. Production’da TODO içeren iş dosyaları yayınlanmaz; dev’de taslaklar görünür. Formspree pasif, LinkedIn/YouTube adresleri boş. `gh` CLI bu makinede bulunamadığı için GitHub deposu oluşturma/push/Pages ayarları ve uzak workflow sonucu henüz tamamlanmadı; aşağıdaki GitHub Pages adımları hazır. Astro 7.4.13, statik çıktı, düz CSS ve küçük vanilla TypeScript modülleri kullanılıyor. UI framework ve Tailwind yok.
 
 ## Çalıştırma
@@ -146,7 +150,7 @@ Header’daki tüm sayfa bağlantıları ve vaka/filtre bağlantıları çalış
 
 ## Kullanıcıdan gelecek içerikler
 
-- [ ] CV PDF: `public/cv/cafer-ihsan-arpaci-cv.pdf`.
+- [x] CV PDF: `public/cv/cafer-ihsan-arpaci-cv.pdf`.
 - [ ] LinkedIn ve YouTube profil URL’leri: `src/data/site.ts`.
 - [ ] Formspree seçildi: gerçek `FORMSPREE_ID` ve gösterilecek `CONTACT_EMAIL` değerleri eklenecek.
 - [ ] Dokuz işin kapak/çıktı görselleri ve yayın izinleri; her müşteri işinde `musteriAdiGizli` kararı.

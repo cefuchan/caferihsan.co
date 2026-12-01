@@ -22,7 +22,7 @@ function media(matches) {
 function panel() {
   let finish;
   const finished = new Promise(resolve => { finish = resolve; });
-  return { dataset: {}, reads: 0, finish, getAnimations() { this.reads++; return [{ finished }]; } };
+  return { dataset: {}, reads: 0, finish, closest() { return null; }, getAnimations() { this.reads++; return [{ finished }]; } };
 }
 const item = panel(), motion = media(false);
 initPanelMotion([item], motion, Observer);
@@ -50,6 +50,15 @@ dynamicMotion.change(false); dynamicObserver.emit(unseen);
 assert.equal(unseen.reads, 0, 'Tercih tekrar kapatılınca animasyon başlamamalı.');
 const noObserver = panel(); initPanelMotion([noObserver], media(false), undefined);
 assert.equal(noObserver.dataset.panelState, 'complete');
+const outer = new EventTarget(); outer.hasAttribute = () => false;
+const sequenced = panel(); sequenced.closest = selector => selector === '[data-reveal]' ? outer : null;
+initPanelMotion([sequenced], media(false), Observer);
+observers.at(-1).emit(sequenced);
+assert.equal(sequenced.reads, 0, 'Panel içi giriş tamamlanmadan başlamamalı.');
+outer.dispatchEvent(new Event('reveal:done'));
+assert.equal(sequenced.reads, 1);
+outer.dispatchEvent(new Event('reveal:done'));
+assert.equal(sequenced.reads, 1);
 const css = await read('src/styles/global.css');
 assert(/@media \(prefers-reduced-motion: reduce\)[\s\S]*animation: none !important; transition: none !important/.test(css));
 assert(/\.video-playhead \{[^}]*left: 64%/.test(css));

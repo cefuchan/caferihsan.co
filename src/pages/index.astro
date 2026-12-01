@@ -17,6 +17,7 @@ import { disciplines, site } from '../data/site';
 import { getProjects, publicProject } from '../lib/projects';
 import { getRepos } from '../data/repos';
 import IletisimFormu from '../components/IletisimFormu.astro';
+import UzmanlikBantlari from '../components/UzmanlikBantlari.astro';
 const projects = await getProjects();
 const selected = projects.filter(project => project.data.secili);
 const liveCount = projects.filter(project => project.data.durum === 'yayinda').length;
@@ -25,6 +26,9 @@ const numberColumns = 1 + (liveCount > 0 ? 1 : 0) + (repoCount !== null && repoC
 const cvPath = '/cv/cafer-ihsan-arpaci-cv.pdf';
 const hasCv = existsSync(`public${cvPath}`);
 const panels = [Strateji, Tasarim, Video, Kod, Seo, Reklam];
+const disciplineCopy = ['Hedefi, kapsamı ve üretim yolunu netleştiriyorum.', 'Fikri tutarlı bir görsel sisteme dönüştürüyorum.', 'Hikâyeyi çekim, kurgu ve hareketle anlatıyorum.', 'Arayüzü çalışan bir dijital ürüne dönüştürüyorum.', 'İçeriği arama motorları ve yapay zekâ için anlaşılır kılıyorum.', 'Mesajı, hedef kitleyi ve kampanya yapısını birlikte kuruyorum.'];
+const deliveries = [['Proje kapsamı','İçerik yaklaşımı','Üretim yol haritası'],['Marka kimliği','Arayüz tasarımı','Görsel sistem'],['Marka filmi','Kısa video / Reels','Kurgu ve renk'],['Statik web sitesi','Duyarlı arayüz','Yayın kurulumu'],['Teknik SEO','İçerik yapısı','Search Console / GEO'],['Kampanya yapısı','Reklam kreatifleri','Ölçüm planı']];
+const steps = [{name:'Dinle',text:'İhtiyacı, hedefi ve mevcut durumu birlikte netleştiriyorum.'},{name:'Planla',text:'Kapsamı, içerik akışını ve teslimleri üretimden önce düzenliyorum.'},{name:'Üret',text:'Tasarım, kod ve görüntüyü aynı çalışma planında bir araya getiriyorum.'},{name:'Yayına al ve ölç',text:'Çıktıyı yayına hazırlıyor, ölçüm düzenini kurup sonucu takip ediyorum.'}];
 const family = [
   { name: 'caferihsan.co', description: 'Kişisel markam ve çok disiplinli çalışma alanım.', href: '/', label: 'KİŞİSEL MARKA' },
   { name: 'Kaptan Tech Digital', description: 'Web ve reklam projelerini yürüttüğüm girişim.', href: 'https://kaptantechdigital.com', label: 'WEB VE REKLAM' },
@@ -39,7 +43,7 @@ const family = [
           <p class="label hero-eyebrow">CAFER İHSAN ARPACI · ÇOK DİSİPLİNLİ DİJİTAL ÜRETİCİ</p>
           <h1 class="display-xl" id="hero-title"><span class="hero-first-line">Fikirden yayına,</span><br /><Sel>tek elden.</Sel></h1>
           <p class="body-l hero-description">{site.description}</p>
-          <div class="hero-actions"><Buton href="#secili-isler">İşleri gör</Buton>{import.meta.env.DEV && (hasCv ? <Buton href={cvPath} variant="secondary" download>CV indir</Buton> : <Buton variant="secondary" disabled aria-describedby="cv-todo">CV indir</Buton>)}</div>
+          <div class="hero-actions"><Buton href="#secili-isler">İşleri gör</Buton>{hasCv ? <Buton href={cvPath} variant="secondary" download>CV indir</Buton> : import.meta.env.DEV && <Buton variant="secondary" disabled aria-describedby="cv-todo">CV indir</Buton>}</div>
           {import.meta.env.DEV && !hasCv && <p class="caption hero-cv-todo" id="cv-todo">TODO: CV PDF eklenecek.</p>}
         </div>
         <div class="hero-collage" aria-hidden="true">
@@ -51,6 +55,7 @@ const family = [
       <div class="discipline-index" aria-label="Altı disiplin">{disciplines.map(({ label }) => <Etiket>{label}</Etiket>)}</div>
     </section>
 
+    <UzmanlikBantlari />
     <section class="container home-section home-selected" aria-labelledby="secili-isler">
       {selected.length ? <>
         <div class="home-section-heading"><div><p class="label section-eyebrow">YAKINDAN BAK</p><h2 class="display" id="secili-isler">Seçili işler.</h2></div><a class="text-link focus-frame" href="/isler">Tüm işleri gör <span aria-hidden="true">→</span><SelDecoration /></a></div>
@@ -58,14 +63,21 @@ const family = [
       </> : <p class="body-l" id="secili-isler">Vaka çalışmaları hazırlanıyor.</p>}
     </section>
 
-    <section class="container home-section" aria-labelledby="disiplinler">
+    <section class="container home-section discipline-workspace" aria-labelledby="disiplinler">
+      <div class="workspace-sticky">
+      <div class="workspace-copy">
       <div class="home-section-heading"><div><p class="label section-eyebrow">ÇALIŞMA ALANIM</p><h2 class="display" id="disiplinler">Altı disiplin,<br />tek masa.</h2></div><p class="section-description">Stratejiden son çıktıya, bir işin parçalarını aynı masada bir araya getiriyorum.</p></div>
-      <div class="discipline-grid">{panels.map((Component, index) => <div class="discipline-item"><Component coordinated={index === 2} /><a class="discipline-link focus-frame" href={`/isler/d/${disciplines[index].slug}`}>Bu alandaki işler <span aria-hidden="true">→</span><span class="sr-only"> · {disciplines[index].name}</span><SelDecoration /></a></div>)}</div>
+      <div class="workspace-active-copy" aria-live="polite" aria-atomic="true"><p class="label" data-active-name>{disciplines[0].name}</p><p data-active-description>{disciplineCopy[0]}</p><ul class="workspace-deliveries" data-active-deliveries>{deliveries[0].map(item=><li>{item}</li>)}</ul></div>
+      <div class="workspace-controls" hidden>{disciplines.map((item, index) => <button class="focus-frame" type="button" data-workspace-index={index} aria-label={`${item.name} panelini seç`}>{item.name}<SelDecoration /></button>)}</div>
+      </div>
+      <div class="discipline-grid">{panels.map((Component, index) => <div class="discipline-item" data-workspace-name={disciplines[index].name} data-workspace-description={disciplineCopy[index]} data-workspace-deliveries={deliveries[index].join('|')} style={`--panel-index:${index}`}><Component coordinated={index === 2} /><a class="discipline-link focus-frame" href={`/isler/d/${disciplines[index].slug}`}>Bu alandaki işler <span aria-hidden="true">→</span><span class="sr-only"> · {disciplines[index].name}</span><SelDecoration /></a></div>)}<div class="workspace-selector" aria-hidden="true" hidden><SelDecoration /></div></div>
+      </div>
     </section>
 
+    <section class="container home-section home-process" aria-labelledby="nasil-calisiyorum"><div class="home-section-heading"><div><p class="label section-eyebrow">SÜREÇ</p><h2 class="display" id="nasil-calisiyorum">Nasıl çalışıyorum.</h2></div></div><div class="process-grid">{steps.map((step,i)=><Panel title={`ADIM · 0${i+1}`} heading="span" class="process-card"><div class="process-body"><h3>{step.name}</h3><p>{step.text}</p></div></Panel>)}</div></section>
     <section class="container home-section home-numbers" aria-labelledby="rakamlar">
       <div class="home-section-heading"><div><p class="label section-eyebrow">RAKAMLAR</p><h2 id="rakamlar">İşin sayılabilen tarafı.</h2></div></div>
-      <dl class="numbers-grid" style={`--number-columns: ${numberColumns}`}><div><dt>disiplin</dt><dd class="display">{disciplines.length}</dd></div>{liveCount > 0 && <div><dt>yayındaki proje</dt><dd class="display" data-live-project-count>{liveCount}</dd></div>}{repoCount !== null && repoCount > 0 && <div><dt>GitHub reposu</dt><dd class="display" data-repo-count>{repoCount}</dd></div>}</dl>
+      <dl class="numbers-grid" style={`--number-columns: ${numberColumns}`}><div class="panel number-card"><dt class="label">DİSİPLİN</dt><dd class="display" data-count-target>{disciplines.length}</dd><dd class="number-detail"><p>Stratejiden yayına uzanan altı çalışma alanı.</p><a class="text-link focus-frame" href="/isler">{disciplines.length} disiplinin işleri →<SelDecoration /></a></dd></div>{liveCount > 0 && <div class="panel number-card"><dt class="label">YAYINDAKİ PROJE</dt><dd class="display" data-count-target data-live-project-count>{liveCount}</dd><dd class="number-detail"><p>Yayında olarak doğrulanan, içeriği tamamlanmış işler.</p><a class="text-link focus-frame" href="/isler">{liveCount} yayındaki proje →<SelDecoration /></a></dd></div>}{repoCount !== null && repoCount > 0 && <div class="panel number-card"><dt class="label">GITHUB REPOSU</dt><dd class="display" data-count-target data-repo-count>{repoCount}</dd><dd class="number-detail"><p>Gizli listesi, fork ve arşivler dışında kalan açık depolar.</p><a class="text-link focus-frame" href="/kod">{repoCount} GitHub reposu →<SelDecoration /></a></dd></div>}</dl>
       <p class="caption numbers-note">Proje sayısı, içerikte yayında olarak doğrulanan işlerden hesaplanır.{repoCount !== null && repoCount > 0 && ' Repo sayısı GitHub’dan alınır.'}</p>
     </section>
 

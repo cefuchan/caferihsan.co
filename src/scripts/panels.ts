@@ -12,4 +12,6 @@ if (managedVideos.length && 'IntersectionObserver' in window) {
   }, { threshold: [0, .25, .5, .75, 1] });
   managedVideos.forEach(panel => highlights.observe(panel));
 }
-initPanelMotion(panels, reducedMotion, 'IntersectionObserver' in window ? IntersectionObserver : undefined);
+const start = () => initPanelMotion(panels, reducedMotion, 'IntersectionObserver' in window ? IntersectionObserver : undefined);
+if (document.documentElement.dataset.motionReady !== undefined) start();
+else document.addEventListener('motion:ready', start, { once: true });

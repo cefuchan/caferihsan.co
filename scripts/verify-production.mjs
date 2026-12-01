@@ -42,7 +42,13 @@ for (const discipline of ['strateji', 'tasarim', 'video', 'kod', 'seo', 'reklam'
   for (const entry of entries.filter(entry => entry.excluded)) assert(!html.includes(`/isler/${entry.slug}`));
 }
 const hero = home.match(/<section[^>]*\bhero\b[^>]*>([\s\S]*?)<\/section>/)[1];
-assert(!hero.includes('CV indir') && !hero.includes('TODO'));
+assert(!hero.includes('TODO'));
+const hasCv = existsSync('public/cv/cafer-ihsan-arpaci-cv.pdf');
+assert.equal(hero.includes('CV indir'), hasCv);
+if (hasCv) {
+  assert(hero.includes('/cv/cafer-ihsan-arpaci-cv.pdf'));
+  assert.equal((await readFile('dist/cv/cafer-ihsan-arpaci-cv.pdf')).equals(await readFile('public/cv/cafer-ihsan-arpaci-cv.pdf')), true);
+}
 const about = await read('dist/hakkimda/index.html');
 assert(!about.includes('TODO') && !about.includes('portrait-pending') && !about.includes('career-timeline'));
 assert(about.includes('about-intro--text-only'));

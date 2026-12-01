@@ -18,7 +18,7 @@ Doldurunca footer, iletişim, sameAs ve llms aynı adresleri kullanır. Boşken 
 
 ### `public/cv/cafer-ihsan-arpaci-cv.pdf`
 
-- [ ] Gerçek CV PDF’ini bu yola ekle. Ana sayfa ve Hakkımda butonları sonraki build’de açılır.
+- [x] Kullanıcının verdiği CV PDF’i eklendi; ana sayfa ve Hakkımda bağlantıları açık.
 
 ### `src/pages/hakkimda.astro`
 
@@ -269,10 +269,10 @@ Aşağıda frontmatter, gövde ve yorumlardaki bütün TODO satırları dosyadak
 
 ## Şablonlarda görünen TODO’ların kaynakları
 
-- `src/pages/index.astro`: Hero CV butonu/notu yalnız dev’de görünür; production’da gizlidir.
+- `src/pages/index.astro`: gerçek PDF varsa Hero CV bağlantısı tüm ortamlarda görünür; dosya yoksa TODO notu yalnız dev’de görünür.
 - `src/pages/hakkimda.astro`: fotoğraf ve üç zaman çizelgesi satırı burada doldurulur; TODO alanları yalnız dev’de görünür. Production’da gerçek CV PDF’i varsa CV bağlantısı açılır.
 - `src/pages/iletisim.astro`: e-posta notu CONTACT_EMAIL ile kalkar.
-- `src/components/ProjeKarti.astro`: YIL ve KAPAK notları ilgili iş dosyasının yil/kapak/kapakTaslak alanlarından gelir.
+- `src/components/ProjeKarti.astro`: yıl notu iş dosyasından gelir. Kapaklarda otomatik web görüntüsü, video/artboard çerçevesi veya tipografik yedek kullanılır; gri TODO kutusu gösterilmez.
 - `src/pages/isler/[slug].astro`: yıl, rol, süre, araçlar, teslim, görseller ve sonuçlar ilgili Markdown dosyasından gelir; bu şablonda sahte değer doldurma.
 - `src/components/IslerListesi.astro`: taslak uyarısı taslak iş kaldığı sürece görünür.
 - `src/assets/todo-kapak.png`: ortak geçici görsel. Her işte gerçek kapak yolu ve kapakAlt metni girilip kapakTaslak false yapılınca kullanımı biter.

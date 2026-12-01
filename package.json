@@ -6,11 +6,16 @@
   "scripts": {
     "dev": "astro dev --host 127.0.0.1",
     "build": "astro build",
+    "prebuild": "node scripts/kapak.mjs",
+    "kapak": "node scripts/kapak.mjs",
     "preview": "astro preview --host 127.0.0.1",
     "check": "astro check",
     "verify:seo": "node scripts/verify-seo.mjs",
     "verify:polish": "node scripts/verify-polish.mjs",
     "verify:production": "node scripts/verify-production.mjs",
+    "verify:scroll": "node scripts/verify-scroll.mjs",
+    "verify:workspace": "node scripts/verify-workspace.mjs",
+    "verify:content": "node scripts/verify-content.mjs",
     "lighthouse:mobile": "node scripts/lighthouse-mobile.mjs",
     "todos": "node scripts/generate-todos.mjs",
     "assets": "node scripts/prepare-assets.mjs"
@@ -27,6 +32,7 @@
     "@astrojs/check": "0.9.12",
     "@types/node": "26.6.11",
     "lighthouse": "13.6.0",
+    "playwright": "1.65.1",
     "sharp": "0.35.6",
     "typescript": "6.0.3"
   }

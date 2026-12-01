@@ -2,6 +2,7 @@ import lighthouse from 'lighthouse';
 import { launch } from 'chrome-launcher';
 import { mkdir, writeFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
+import { existsSync } from 'node:fs';
 
 const phase = process.argv[2] ?? 'final';
 if (!/^[a-z0-9-]+$/.test(phase)) throw new Error('Geçersiz rapor klasörü.');
@@ -12,6 +13,8 @@ const pages = [['ana-sayfa', '/'], ['isler', '/isler'], ['vaka-dec-crane', '/isl
 const summary = [];
 try {
   for (const [name, path] of pages) {
+    if (process.argv[3] && process.argv[3] !== name) continue;
+    if (path.startsWith('/isler/') && !existsSync(resolve('dist', path.slice(1), 'index.html'))) continue;
     const result = await lighthouse(`http://127.0.0.1:4322${path}`, { port: chrome.port, logLevel: 'error', output: ['html', 'json'], onlyCategories: ['performance', 'accessibility', 'best-practices', 'seo'], formFactor: 'mobile' });
     if (!result || result.lhr.runtimeError) throw new Error(JSON.stringify(result?.lhr.runtimeError));
     await writeFile(resolve(directory, `${name}.html`), result.report[0]);

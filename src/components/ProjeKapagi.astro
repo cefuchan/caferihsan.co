@@ -1,0 +1,15 @@
+---
+import { Picture } from 'astro:assets';
+import { projectCover } from '../lib/covers';
+import SelDecoration from './SelDecoration.astro';
+interface Props { slug:string; title:string; domain:string; labels:string[]; hidden?:boolean; priority?:boolean; }
+const {slug,title,domain,labels,hidden=false,priority=false}=Astro.props;
+const media=projectCover(slug);
+const kind=hidden?'web':media.type;
+const short = hidden ? title : ({'dec-crane':'DEC Crane','vosso-mobilya':'Vosso Mobilya','dolfin':'Dolfin','biletopya':'Biletopya','superbubble':'Süperbubble','lavinia':'Lavinia Chocolate','miorma':'Miorma Athletic Club','caferihsan-kimlik':'caferihsan.co'} as Record<string,string>)[slug] ?? title;
+---
+<div class:list={['project-cover','crafted-cover',`crafted-cover--${kind}`]}>
+  {!hidden && media.vector ? <img class="design-image" src={media.vector} alt={`${short} tasarım görseli`} loading="lazy" /> : !hidden && media.image && !media.video ? <Picture src={media.image} alt={`${short} — ${kind==='web'?'canlı site ekran görüntüsü':'tasarım görseli'}`} formats={['avif','webp']} widths={[480,800,1440]} sizes="(max-width:767px) 100vw, 50vw" loading={priority?'eager':'lazy'} fetchpriority={priority?'high':undefined} /> : !hidden && media.video ? <><div class="video-type-fallback"><strong>{short}</strong><span class="label">HİKÂYE / ÇEKİM / KURGU</span></div><video class="project-video" src={media.video} poster={media.image?.src} loop muted playsinline preload="none" aria-label={`${short} video önizlemesi`} data-video-preview /></> : <div class="type-cover"><span class="label">{kind==='web'?domain:kind==='video'?'ÇEKİM / KURGU':'ARTBOARD / KİMLİK'}</span><strong class="type-cover-title">{slug==='caferihsan-kimlik'?'Fikirden yayına.':short}<SelDecoration /></strong>{slug==='caferihsan-kimlik' && !hidden ? <img class="identity-wordmark" src="/brand/wordmark-gece.svg" alt="caferihsan.co wordmark" width="206" height="30" /> : <span class="caption type-cover-detail">{kind==='video'?'Hikâye · Kadraj · Ritim':kind==='design'?'Biçim · Tipografi · Sistem':'Yapı · Arayüz · Yayın'}</span>}<div class="type-cover-labels label">{labels.map(label=><span>{label}</span>)}</div></div>}
+  {kind==='video' && <div class="cover-timeline label" aria-hidden="true"><span>V1</span><span class="cover-clip">GİRİŞ</span><span class="cover-clip">HİKÂYE</span><span class="cover-clip">KURGU</span><span>00:30</span></div>}
+  {kind==='design' && <span class="artboard-label label">01 / ARTBOARD</span>}
+</div>

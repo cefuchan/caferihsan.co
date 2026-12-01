@@ -1,0 +1,17 @@
+---
+import { existsSync } from 'node:fs';
+import Panel from './Panel.astro';
+import Seo from './DisiplinPaneli/Seo.astro';
+const showreel=existsSync('public/video/showreel.mp4');
+---
+<section class="container home-section specialty-band" aria-labelledby="video-uzmanlik">
+  <div class="specialty-copy"><p class="label section-eyebrow">VİDEO · 03</p><h2 class="display" id="video-uzmanlik">Hikâyeyi kurgulayan kamera.</h2><p>Markanın anlatmak istediğini çekim planından son kurguya kadar bir bütün olarak ele alıyorum. Kadrajı, ritmi ve rengi aynı hikâyenin parçaları olarak kuruyorum.</p><ul class="delivery-list"><li>Marka filmi</li><li>Reels / kısa video</li><li>Ürün çekimi</li><li>Kurgu &amp; renk</li></ul></div>
+  <Panel title="SHOWREEL" meta="VİDEO · 03" heading="span" class="showreel-panel">
+    <div class="showreel-stage">{showreel ? <video src="/video/showreel.mp4" poster="/video/showreel-poster.svg" controls muted loop playsinline preload="none" data-video-preview aria-label="Cafer İhsan Arpacı showreel" /> : <><img src="/video/showreel-poster.svg" alt="Kadraj. Hikâye. Kurgu. — tipografik showreel posteri" width="1280" height="720" loading="lazy" /><span class="showreel-status label">Showreel yakında</span></>}</div>
+    <div class="showreel-footer caption"><span>Çekim → Kurgu → Renk</span><span>caferihsan.co</span></div>
+  </Panel>
+</section>
+<section class="container home-section specialty-band specialty-band--seo" aria-labelledby="seo-uzmanlik">
+  <div class="specialty-copy"><p class="label section-eyebrow">SEO · 05</p><h2 class="display" id="seo-uzmanlik">Aranınca bulunan siteler.</h2><p>Bir sitenin yalnız görünüşünü değil, bulunabilir ve anlaşılabilir yapısını da düşünüyorum. Teknik temeli ve içerik düzenini arama motorlarıyla birlikte GEO, yani yapay zekâ aramalarında görünürlük için ele alıyorum.</p><ul class="delivery-list"><li>Teknik SEO</li><li>İçerik yapısı</li><li>Search Console kurulumu</li><li>GEO / yapay zekâ görünürlüğü</li></ul></div>
+  <div class="specialty-seo-panel"><Seo /><p class="caption specialty-note">Arayüz örneği; canlı sıralama veya performans sonucu göstermez.</p></div>
+</section>

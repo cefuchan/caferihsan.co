@@ -1,10 +1,10 @@
 ---
-import { Picture } from 'astro:assets';
 import type { ImageMetadata } from 'astro';
 import { disciplines } from '../data/site';
 import Panel from './Panel.astro';
 import Etiket from './Etiket.astro';
 import SelDecoration from './SelDecoration.astro';
+import ProjeKapagi from './ProjeKapagi.astro';
 type Discipline = typeof disciplines[number]['slug'];
 interface Props {
   title: string;
@@ -23,28 +23,15 @@ interface Props {
   sampleIdentity?: boolean;
   priority?: boolean;
 }
-const { title, slug, ozet, yil, sektor, marka, disiplinler, kapak, kapakAlt, kapakTaslak = false, canli, musteriAdiGizli = false, href = `/isler/${slug}`, sampleIdentity = false, priority = false } = Astro.props;
+const { title, slug, ozet, yil, sektor, marka, disiplinler, canli, musteriAdiGizli = false, href = `/isler/${slug}`, priority = false } = Astro.props;
 const visibleTitle = musteriAdiGizli ? `${sektor} projesi` : title;
 const domain = musteriAdiGizli ? 'MÜŞTERİ ADI GİZLİ' : canli ? new URL(canli).hostname : marka ?? sektor;
 const labels = disiplinler.map(slug => disciplines.find(item => item.slug === slug)?.label.split(' · ')[0] ?? slug);
 ---
 <a class="project-card focus-frame" href={href}>
-  <Panel title={domain} heading="span" class="project-cover-panel">
+  <Panel title={domain} meta={['superbubble','lavinia'].includes(slug)?'VIDEO':['miorma','caferihsan-kimlik'].includes(slug)?'ARTBOARD':'WEB'} heading="span" class="project-cover-panel">
     <span slot="meta" class="project-cover-tags">{labels.map(label => <Etiket>{label}</Etiket>)}</span>
-    <div class:list={['project-cover', { 'project-cover--draft': kapakTaslak }]}>
-      {kapak && !musteriAdiGizli ? (
-        <>
-        <Picture src={kapak} alt={kapakTaslak ? '' : kapakAlt ?? visibleTitle} widths={[480, 800, 1200]} sizes="(max-width: 767px) 100vw, 50vw" formats={['avif', 'webp']} loading={priority ? 'eager' : 'lazy'} fetchpriority={priority ? 'high' : undefined} width={800} height={500} />
-        {kapakTaslak && <span class="draft-cover-label label">TODO: KAPAK GÖRSELİ</span>}
-        </>
-      ) : sampleIdentity && !musteriAdiGizli ? (
-        <div class="identity-cover" aria-label="Örnek kimlik kapağı: Fikirden yayına, tek elden.">
-          <span class="label">caferihsan.co</span><span class="identity-cover-title">Fikirden yayına,<br /><span class="identity-cover-selection">tek elden.<SelDecoration /></span></span><span class="label">STRATEJİ · TASARIM</span>
-        </div>
-      ) : (
-        <div class="cover-pending"><span class="label">{musteriAdiGizli ? 'GİZLİ PROJE' : 'KAPAK GÖRSELİ'} </span><span class="caption">{musteriAdiGizli ? 'Müşteri bilgileri paylaşılmıyor.' : 'Görsel hazırlanıyor.'}</span></div>
-      )}
-    </div>
+    <ProjeKapagi slug={slug} title={visibleTitle} domain={domain} labels={labels} hidden={musteriAdiGizli} priority={priority} />
   </Panel>
   <div class="project-card-copy">
     <p class="label project-meta">{yil ?? 'TODO: YIL'} · {sektor}{marka && ` · ${marka}`}</p>
@@ -52,5 +39,6 @@ const labels = disiplinler.map(slug => disciplines.find(item => item.slug === sl
     <p>{musteriAdiGizli ? 'Projenin kapsamı yayın iznine göre paylaşılacak.' : ozet}</p>
     <span class="project-read">Vakayı oku <span aria-hidden="true">→</span></span>
   </div>
+  <span class="card-draw" aria-hidden="true"><span class="frame-edge"></span><span class="frame-edge"></span><span class="frame-edge"></span><span class="frame-edge"></span></span>
   <SelDecoration />
 </a>

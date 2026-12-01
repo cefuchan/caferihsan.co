@@ -27,7 +27,7 @@ jobs:
         with:
           node-version: '24'
           package-manager: npm
-          build-cmd: npm run check && npm run build && npm run verify:seo && npm run verify:polish && npm run verify:production
+          build-cmd: npx playwright install --with-deps chromium && npm run check && npm run build && npm run verify:seo && npm run verify:polish && npm run verify:production
         env:
           ASTRO_TELEMETRY_DISABLED: '1'
           GITHUB_TOKEN: ${{ github.token }}
