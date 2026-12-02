@@ -1,5 +1,6 @@
 import { site, disciplines, getSocials } from '../data/site';
 import { getProjects, publicProject, type Project } from './projects';
+import { embeddedCv } from '../content/cv-gomulu';
 
 export function cleanText(value: unknown): string | undefined {
   return typeof value === 'string' && value.trim() && !/TODO/i.test(value) ? value.trim().replace(/\s+/g, ' ') : undefined;
@@ -17,6 +18,7 @@ export const absolute = (path: string) => new URL(path, site.url).href;
 export const ogSlug = (path: string) => path === '/' ? 'index' : canonicalPath(path).slice(1).replace(/\//g, '-').replace(/\.html$/, '');
 export interface SeoPage { path: string; title: string; description: string; heading: string; project?: Project; }
 const staticPages: SeoPage[] = [
+  { path: '/gomuluyazilim', ...embeddedCv.seo, heading: `${embeddedCv.name}\nGömülü yazılım` },
   { path: '/', title: 'Cafer İhsan Arpacı — Fikirden yayına, tek elden.', description: site.metaDescription, heading: 'Fikirden yayına,\ntek elden.' },
   { path: '/isler', title: 'İşler — Cafer İhsan Arpacı', description: 'Strateji, tasarım, video, kod, SEO ve reklam alanlarındaki işlerimi incele. Projeleri disipline göre keşfet.', heading: 'İşler.' },
   { path: '/kod', title: 'Kod ve GitHub projeleri — Cafer İhsan Arpacı', description: 'Müşteri siteleri, uygulamalar ve araçlar. Cafer İhsan Arpacı’nın GitHub projeleri, kaynak kodları ve canlı bağlantıları.', heading: 'Kod.' },

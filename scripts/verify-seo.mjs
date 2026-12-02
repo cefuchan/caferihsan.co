@@ -30,8 +30,9 @@ assert.equal(github.safeWebUrl('javascript:alert(1)'), null);
 
 // Inject only collection dependencies, retaining the actual SEO implementation.
 const siteSource = (await read('src/data/site.ts')).replace(/^export /gm, '');
+const embeddedCvSource = (await read('src/content/cv-gomulu.ts')).replace(/^export /gm, '');
 const seoSource = (await read('src/lib/seo.ts')).replace(/^import .*;\r?\n/gm, '').replace(/import\.meta\.env\.DEV/g, 'false');
-const seo = await importTs(`${siteSource}\nconst getProjects = async () => []; const publicProject = project => project.data;\n${seoSource}`);
+const seo = await importTs(`${siteSource}\n${embeddedCvSource}\nconst getProjects = async () => []; const publicProject = project => project.data;\n${seoSource}`);
 const cleaned = seo.cleanStructured({ good: 'Bilinen veri', bad: 'TODO: Eksik', nested: ['TODO', 'HTML'], empty: null });
 assert.deepEqual(cleaned, { good: 'Bilinen veri', nested: ['HTML'] });
 assert(!seo.jsonLd({ text: '</script><script>alert(1)</script>' }).includes('<'));

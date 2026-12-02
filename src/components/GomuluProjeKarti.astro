@@ -1,0 +1,23 @@
+---
+import Panel from './Panel.astro';
+import Etiket from './Etiket.astro';
+import Buton from './Buton.astro';
+import type { EmbeddedProject } from '../content/cv-gomulu';
+interface Props { project: EmbeddedProject; index: number; }
+const {project, index}=Astro.props;
+const repo = project.status === 'Tamamlandı' && /^https:\/\/github\.com\/[^/]+\/[^/]+\/?$/.test(project.repo) ? project.repo : undefined;
+---
+<Panel title={`KOD · 0${index+1}`} heading="span" class="embedded-project">
+  <Etiket slot="meta" class="embedded-status">{project.status}</Etiket>
+  <article aria-labelledby={`proje-${project.slug}`}>
+    <p class="label embedded-file">{project.slug}.plan</p>
+    <h3 id={`proje-${project.slug}`}>{project.title}</h3>
+    <p class="embedded-project-subtitle">{project.subtitle}</p>
+    <div class="embedded-technologies">{project.technologies.map(item=><Etiket>{item}</Etiket>)}</div>
+    <p class="embedded-goal">{project.goal}</p>
+    <p class="label embedded-scope-label">KAPSAM</p>
+    <ol class="embedded-code-lines">{project.scope.map(item=><li><span>{item}</span></li>)}</ol>
+    <div class="embedded-why"><h4>Neden bu proje?</h4><p>{project.why}</p></div>
+    {repo && <Buton href={repo} variant="quiet">GitHub reposu ↗</Buton>}
+  </article>
+</Panel>

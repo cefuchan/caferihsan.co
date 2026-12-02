@@ -1,0 +1,53 @@
+---
+import {existsSync} from 'node:fs';
+import Base from '../layouts/Base.astro';
+import Panel from '../components/Panel.astro';
+import Buton from '../components/Buton.astro';
+import Sel from '../components/Sel.astro';
+import GomuluProjeKarti from '../components/GomuluProjeKarti.astro';
+import {embeddedCv as cv} from '../content/cv-gomulu';
+import '../styles/embedded-cv.css';
+const hasPdf=existsSync(`public${cv.pdf}`);
+---
+<Base noindex nofollow footerSignature="wordmark">
+  <div class="container standard-page embedded-cv">
+    <header class="embedded-hero">
+      <div>
+        <p class="label embedded-eyebrow">{cv.eyebrow}</p>
+        <h1 class="display" aria-label={cv.name}>{cv.name.slice(0,cv.name.lastIndexOf(' '))}<br /><Sel>{cv.name.split(' ').at(-1)}</Sel></h1>
+        <p class="embedded-subtitle">{cv.subtitle}</p>
+        <p class="embedded-summary">{cv.summary}</p>
+        <div class="page-actions embedded-actions">
+          {hasPdf && <Buton href={cv.pdf} download>CV’yi indir (PDF)</Buton>}
+          <Buton href={cv.contact.github} variant={hasPdf?'secondary':'primary'}>GitHub</Buton>
+          <Buton href={`mailto:${cv.contact.email}`} variant="secondary">E-posta</Buton>
+        </div>
+        <p class="embedded-print-contact">{cv.contact.email} · {cv.contact.github.replace('https://','')} · {cv.location}</p>
+      </div>
+      <Panel title="ÇALIŞMA NOTU" meta="C / C++" heading="span" class="embedded-focus">
+        <div><p class="label">{cv.location}</p><h2>{cv.focus.title}</h2><p>{cv.focus.text}</p><ul>{cv.focus.labels.map(item=><li class="label">{item}</li>)}</ul></div>
+      </Panel>
+    </header>
+    <section class="embedded-section embedded-roadmap" aria-labelledby="gomulu-yol-haritasi">
+      <h2 id="gomulu-yol-haritasi" class="display">{cv.roadmap.title}</h2>
+      <p class="embedded-section-intro">{cv.roadmap.introduction}</p>
+      <div class="embedded-project-grid">{cv.roadmap.projects.map((project,index)=><GomuluProjeKarti project={project} index={index} />)}</div>
+    </section>
+    <section class="embedded-section embedded-experience" aria-labelledby="gomulu-deneyim">
+      <h2 id="gomulu-deneyim" class="display">{cv.experience.title}</h2>
+      <ol class="embedded-experience-list">{cv.experience.items.map(item=><li>
+        <p class="label embedded-period">{item.period}</p>
+        <div><h3>{item.role}</h3><p class="embedded-organization">{item.organization}</p><ul>{item.points.map(point=><li>{point}</li>)}</ul>{import.meta.env.DEV && item.pending && <p class="caption embedded-pending">{item.pending}</p>}</div>
+      </li>)}</ol>
+    </section>
+    <section class="embedded-section embedded-education" aria-labelledby="gomulu-egitim">
+      <h2 id="gomulu-egitim" class="display">{cv.education.title}</h2>
+      <div class="embedded-education-grid">{cv.education.items.map(item=><Panel title={item.status} heading="span" class="embedded-education-card"><div><h3>{item.program}</h3><p>{item.institution}</p></div></Panel>)}</div>
+    </section>
+    <section class="embedded-section embedded-skills" aria-labelledby="gomulu-beceriler">
+      <h2 id="gomulu-beceriler" class="display">{cv.skills.title}</h2>
+      <div class="embedded-skill-grid">{[cv.skills.used,cv.skills.learning].map(group=><Panel title={group.title} heading="h3" class="embedded-skill-card"><ul>{group.items.map(item=><li>{item}</li>)}</ul></Panel>)}</div>
+      <dl class="embedded-credentials"><div><dt class="label">{cv.certificates.title}</dt><dd>{cv.certificates.items.join(' · ')}</dd></div><div><dt class="label">{cv.languages.title}</dt><dd>{cv.languages.items.join(' · ')}</dd></div></dl>
+    </section>
+  </div>
+</Base>

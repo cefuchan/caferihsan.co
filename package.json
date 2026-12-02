@@ -16,6 +16,7 @@
     "verify:scroll": "node scripts/verify-scroll.mjs",
     "verify:workspace": "node scripts/verify-workspace.mjs",
     "verify:content": "node scripts/verify-content.mjs",
+    "verify:embedded": "node scripts/verify-embedded-cv.mjs",
     "lighthouse:mobile": "node scripts/lighthouse-mobile.mjs",
     "todos": "node scripts/generate-todos.mjs",
     "assets": "node scripts/prepare-assets.mjs"
